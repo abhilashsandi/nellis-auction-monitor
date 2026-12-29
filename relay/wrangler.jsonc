@@ -4,5 +4,5 @@
   "compatibility_date": "2026-12-01",
   "send_metrics": false,
   // Only these sites can read bids through the relay.
-  "vars": { "ALLOWED_ORIGINS": "https://abhilashsandi.github.io,http://localhost:8765" }
+  "vars": { "ALLOWED_ORIGINS": "https://abhilashsandi.online,http://abhilashsandi.online,https://abhilashsandi.github.io,http://localhost:8765" }
 }
