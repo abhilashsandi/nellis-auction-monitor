@@ -1,0 +1,8 @@
+{
+  "name": "nellis-bid-relay",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Only these sites can read bids through the relay.
+  "vars": { "ALLOWED_ORIGINS": "https://abhilashsandi.github.io,http://localhost:8765" }
+}
