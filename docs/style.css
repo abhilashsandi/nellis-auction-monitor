@@ -39,6 +39,7 @@ select {
 main { display: grid; grid-template-columns: minmax(0, 1fr); }
 .watch { background: var(--floor); padding: 1.5rem clamp(1rem, 3vw, 2.5rem); }
 .results { padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 3rem; min-width: 0; }
+.watch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
 #product-count { color: var(--soft); font-weight: 600; margin-left: .25rem; }
 #add-form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 #add-form label { flex-basis: 100%; color: var(--soft); }

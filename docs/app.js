@@ -106,7 +106,32 @@ function renderProducts() {
   $('products').replaceChildren(...ordered.map(p => tag(p, true)));
   if (counts.has(BABY_LABEL)) $('products').append(tag(BABY_LABEL, false));
   $('product-count').textContent = settings.products.length;
+  $('copy').hidden = !settings.products.length;
 }
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // The clipboard API is missing on http pages and can be blocked, so fall back to selecting the text.
+    const box = el('textarea', { value: text, readOnly: true });
+    box.style.cssText = 'position:fixed;top:0;opacity:0';
+    document.body.append(box);
+    box.select();
+    const copied = document.execCommand('copy');
+    box.remove();
+    $('copy').focus({ preventScroll: true });
+    return copied;
+  }
+}
+
+$('copy').addEventListener('click', async () => {
+  const { products } = settings;
+  say(await copyText(products.join('\n'))
+    ? `Copied ${plural(products.length, 'product')}. Paste them into the box above on any device.`
+    : "Couldn't copy your list. Allow clipboard access for this page, then try again.");
+});
 
 $('add-form').addEventListener('submit', event => {
   event.preventDefault();

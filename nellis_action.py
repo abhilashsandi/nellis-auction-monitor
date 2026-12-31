@@ -150,20 +150,26 @@ def send_notification(subject, plain_body, html_body=None):
     except Exception as e:
         print(f"Failed to send email notification: {e}")
 
+def parse_close_time(value):
+    # Nellis sends milliseconds since 1970; it used to send an ISO date string
+    if isinstance(value, (int, float)):
+        return datetime.fromtimestamp(value / 1000, tz=timezone.utc)
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+
 def parse_item_metadata(item, retail, current_bid):
     discount_pct = 0
     if retail > 0:
         discount_pct = int(((retail - current_bid) / retail) * 100)
         if discount_pct < 0: discount_pct = 0
         
-    close_time_str = item.get('closeTime', '')
+    close_time_raw = item.get('closeTime')
     time_left_str = ""
     is_urgent = False
     sort_val = float('inf')
     
-    if close_time_str:
+    if close_time_raw:
         try:
-            close_time = datetime.strptime(close_time_str, "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+            close_time = parse_close_time(close_time_raw)
             now = datetime.now(timezone.utc)
             diff = close_time - now
             sort_val = diff.total_seconds()
@@ -182,8 +188,8 @@ def parse_item_metadata(item, retail, current_bid):
                     time_left_str = f"Ends in {days}d"
             else:
                 time_left_str = "Ended"
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"Could not read closing time {close_time_raw!r}: {e}")
             
     return discount_pct, time_left_str, is_urgent, sort_val
 

@@ -23,7 +23,10 @@
 
   <main>
     <section class="watch" aria-labelledby="watch-title">
-      <h2 id="watch-title">Watched products <span id="product-count"></span></h2>
+      <div class="watch-head">
+        <h2 id="watch-title">Watched products <span id="product-count"></span></h2>
+        <button id="copy" class="link" type="button" hidden>Copy list</button>
+      </div>
       <form id="add-form">
         <label for="new-product">Add one product, or paste a list separated by commas or lines</label>
         <textarea id="new-product" rows="2" autocomplete="off" placeholder="Thule bike rack, dash cam" required></textarea>
